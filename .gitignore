@@ -8,3 +8,9 @@ dist/
 !.env.example
 *.log
 .DS_Store
+
+# secrets, tool output and system files
+*.pem
+
+# the machine-wide ignore file hides these; this project needs them in git
+!package-lock.json
