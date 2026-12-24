@@ -1,7 +1,9 @@
 # Phlik Career — Web
 
-Web companion to the [Phlik Career Android app](https://play.google.com/store/apps/details?id=dev.kasion.phlik.career).
+Web companion to the Phlik Career mobile app: AI help with resumes, interview practice and a career journal.
 Same brand, same backend (`kasion-ai-router`), no app-store friction.
+
+**Live:** https://phlik.kasion.dev (Cloudflare Worker `phlik-web`)
 
 ## Features
 
@@ -15,7 +17,7 @@ Same brand, same backend (`kasion-ai-router`), no app-store friction.
 
 - **Astro 5** static site, **Svelte 5** islands
 - **Tailwind CSS** (CDN, dark-only)
-- **Cloudflare Workers** (static assets via `wrangler deploy`)
+- **Cloudflare Workers** (static assets)
 - Talks to `kasion-ai-router` Worker (`/v1/invoke`)
 
 ## Develop
@@ -25,14 +27,19 @@ npm install
 npm run dev          # http://localhost:4321
 npm run build        # static dist/
 npm run typecheck    # astro check
-npm run deploy       # build + wrangler deploy
 ```
 
-Override the AI gateway in dev with a `.env`:
+## Deploy
 
+By hand. Wrangler is not a dependency here, so `npm run deploy` works only with a global one. Needs Node 22 (`nvm use 22`):
+
+```bash
+npm run build && npx wrangler@4 deploy
 ```
-PUBLIC_AI_GATEWAY_URL=http://localhost:8787
-```
+
+## Settings
+
+`PUBLIC_AI_GATEWAY_URL` (optional, in `.env`): address of the AI gateway, read at build time. Without it the site calls the production gateway. For a local gateway use `http://localhost:8787`.
 
 ## Layout
 
@@ -43,21 +50,24 @@ src/
 │   ├── ResumePolisher.svelte     # /resume island
 │   ├── InterviewPrep.svelte      # /interview island
 │   ├── Journal.svelte            # /journal island
+│   ├── HistoryPanel.svelte       # reopen past results
 │   └── LangPicker.svelte         # locale switcher
 ├── lib/
 │   ├── ai_client.ts              # /v1/invoke wrapper
 │   ├── identity.ts               # localStorage UUID + dev token
+│   ├── history.ts                # last 10 results per feature, localStorage
+│   ├── render.ts                 # AI output to HTML and interview cards
 │   └── i18n.ts                   # 4-language strings
 └── pages/                        # Astro routes (one .astro per URL)
 ```
 
 ## Backend contract
 
-Mirrors `apps/phlik_career` (Flutter) so the same gateway prompts run for both.
+Mirrors the Flutter app so the same gateway prompts run for both.
 
 ```ts
 POST /v1/invoke
-Authorization: Bearer dev-<userId>-<tier>      // stealth-phase token
+Authorization: Bearer dev-<userId>-<tier>      // development token
 {
   "app_id": "phlik_career",
   "task":   "resume_polish" | "interview_prep" | "mood_reflect",
@@ -66,8 +76,16 @@ Authorization: Bearer dev-<userId>-<tier>      // stealth-phase token
 }
 ```
 
+## Good to know
+
+- The production gateway is configured to refuse development tokens and this site has no sign-in yet, so test the AI features against a local gateway.
+- The gateway answers browsers only from a fixed list of addresses. Locally that is port 4321, so stop whatever else uses it if Astro picks another port.
+- Keep `workers_dev = true` in `wrangler.toml`: old posts link to the workers.dev address.
+
 ## Related
 
-- [`kasion/packages/ai-router`](../../packages/ai-router) — backend Worker
-- [`apps/phlik_career`](../phlik_career) — Flutter mobile app (same brand, more features)
-- [`kasion-site`](../../kasion-site) — Kasion landing
+In the same local `kasion` folder, each in its own repository:
+
+- `packages/ai-router` — backend Worker
+- `apps/phlik_career` — Flutter mobile app (same brand, more features)
+- `kasion-site` — Kasion landing
