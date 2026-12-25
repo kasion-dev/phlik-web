@@ -1,7 +1,8 @@
 # Phlik Career — Web
 
-Web companion to the Phlik Career mobile app: AI help with resumes, interview practice and a career journal.
-Same brand, same backend (`kasion-ai-router`), no app-store friction.
+Phlik Career on the web: AI help with resumes, interview practice and a career journal.
+Same brand and backend (`kasion-ai-router`) as the mobile app. The mobile app is not published on Google Play,
+so the site offers the web app only and links to no store.
 
 **Live:** https://phlik.kasion.dev (Cloudflare Worker `phlik-web`)
 
@@ -27,6 +28,7 @@ npm install
 npm run dev          # http://localhost:4321
 npm run build        # static dist/
 npm run typecheck    # astro check
+npm test             # no store links or mobile-app texts in src/
 ```
 
 ## Deploy
@@ -87,5 +89,5 @@ Authorization: Bearer dev-<userId>-<tier>      // development token
 In the same local `kasion` folder, each in its own repository:
 
 - `packages/ai-router` — backend Worker
-- `apps/phlik_career` — Flutter mobile app (same brand, more features)
+- `apps/phlik_career` — Flutter mobile app (same brand, more features; not on Google Play)
 - `kasion-site` — Kasion landing

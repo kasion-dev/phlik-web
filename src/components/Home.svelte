@@ -48,7 +48,7 @@
   {s.heroSub}
 </p>
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
   <a
     href="/resume"
     class="group rounded-2xl border border-ink-700 hover:border-ion-400/60 bg-ink-900/40 hover:bg-ion-500/5 p-6 transition-all"
@@ -87,37 +87,5 @@
     >
       {s.ctaOpen}
     </div>
-  </a>
-</div>
-
-<div
-  class="rounded-2xl border border-ink-800 bg-ink-900/30 p-5 flex flex-col md:flex-row items-start md:items-center gap-4 backdrop-blur-sm"
->
-  <img
-    src="/phlik-icon.png"
-    alt=""
-    width="48"
-    height="48"
-    class="w-12 h-12 rounded-xl ring-1 ring-ink-700"
-  />
-  <div class="flex-1">
-    <div class="font-semibold text-ink-100 mb-0.5">{s.installBannerTitle}</div>
-    <div class="text-sm text-ink-300">{s.installBannerSub}</div>
-  </div>
-  <a
-    href="https://play.google.com/store/apps/details?id=dev.kasion.phlik.career"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="inline-block transition-opacity hover:opacity-80"
-    aria-label="Get Phlik Career on Google Play"
-  >
-    <img
-      src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-      alt="Get it on Google Play"
-      width="160"
-      height="62"
-      loading="lazy"
-      class="block"
-    />
   </a>
 </div>

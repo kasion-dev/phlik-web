@@ -40,8 +40,6 @@ interface Strings {
   cardJournalTitle: string;
   cardJournalDesc: string;
   ctaOpen: string;
-  installBannerTitle: string;
-  installBannerSub: string;
   navResume: string;
   navInterview: string;
   navJournal: string;
@@ -98,7 +96,7 @@ const STRINGS: Record<Lang, Strings> = {
     appTitle: 'พลิกอาชีพ',
     tagline: 'AI ช่วยพลิกอาชีพ — ไม่ใช่บอกให้ลาออก',
     hero: 'AI ช่วยพลิกอาชีพ — ไม่ใช่บอกให้ลาออก',
-    heroSub: 'ขัดเรซูเม่ · ฝึกสัมภาษณ์ · จดบันทึกอาชีพ — AI เดียวกันกับแอปมือถือ ไม่ต้องติดตั้ง',
+    heroSub: 'ขัดเรซูเม่ · ฝึกสัมภาษณ์ · จดบันทึกอาชีพ — ใช้บนเว็บ ไม่ต้องติดตั้ง',
     freeBetaPill: 'ฟรีช่วงเบต้า',
     multiLangPill: '🇹🇭 TH · 🇬🇧 EN · 🇲🇽 ES · 🇨🇳 ZH',
     cardResumeTitle: 'ขัดเรซูเม่',
@@ -108,8 +106,6 @@ const STRINGS: Record<Lang, Strings> = {
     cardJournalTitle: 'บันทึกอาชีพ',
     cardJournalDesc: 'จดบันทึก 5 นาที — อารมณ์ + เหตุการณ์ → AI สะท้อนภาพรวม',
     ctaOpen: 'เปิด →',
-    installBannerTitle: 'อยากใช้ออฟไลน์ + แจ้งเตือนแบบ push?',
-    installBannerSub: 'แอป Android มี AI เดียวกัน + แจ้งเตือนเมื่อผลลัพธ์เสร็จ',
     navResume: 'เรซูเม่',
     navInterview: 'สัมภาษณ์',
     navJournal: 'บันทึก',
@@ -164,7 +160,7 @@ const STRINGS: Record<Lang, Strings> = {
     appTitle: 'Phlik Career',
     tagline: 'AI to help you switch jobs — not to talk you into quitting',
     hero: 'AI to help you switch jobs — not to talk you into quitting',
-    heroSub: 'Polish your resume · prep for interviews · journal your career. Same AI as the mobile app, no install needed.',
+    heroSub: 'Polish your resume · prep for interviews · journal your career. Runs on the web, no install needed.',
     freeBetaPill: 'free during beta',
     multiLangPill: '🇹🇭 TH · 🇬🇧 EN · 🇲🇽 ES · 🇨🇳 ZH',
     cardResumeTitle: 'Polish resume',
@@ -174,8 +170,6 @@ const STRINGS: Record<Lang, Strings> = {
     cardJournalTitle: 'Career journal',
     cardJournalDesc: '5-minute reflection. Mood + event → AI sees the pattern.',
     ctaOpen: 'open →',
-    installBannerTitle: 'Want offline + push notifications?',
-    installBannerSub: 'The Android app has the same AI plus background notifications when results are ready.',
     navResume: 'resume',
     navInterview: 'interview',
     navJournal: 'journal',
@@ -230,7 +224,7 @@ const STRINGS: Record<Lang, Strings> = {
     appTitle: 'Phlik Career',
     tagline: 'IA que te ayuda a cambiar de trabajo — no te dice que renuncies',
     hero: 'IA que te ayuda a cambiar de trabajo — no te dice que renuncies',
-    heroSub: 'Pulir CV · prep entrevistas · diario de carrera. Misma IA que la app móvil, sin instalación.',
+    heroSub: 'Pulir CV · prep entrevistas · diario de carrera. En la web, sin instalación.',
     freeBetaPill: 'gratis en beta',
     multiLangPill: '🇹🇭 TH · 🇬🇧 EN · 🇲🇽 ES · 🇨🇳 ZH',
     cardResumeTitle: 'Pulir CV',
@@ -240,8 +234,6 @@ const STRINGS: Record<Lang, Strings> = {
     cardJournalTitle: 'Diario de carrera',
     cardJournalDesc: 'Reflexión de 5 min. Ánimo + evento → IA ve el patrón.',
     ctaOpen: 'abrir →',
-    installBannerTitle: '¿Quieres offline + notificaciones push?',
-    installBannerSub: 'La app de Android tiene la misma IA más notificaciones cuando los resultados están listos.',
     navResume: 'cv',
     navInterview: 'entrevista',
     navJournal: 'diario',
@@ -296,7 +288,7 @@ const STRINGS: Record<Lang, Strings> = {
     appTitle: '翻转职涯',
     tagline: 'AI 助你换工作 — 不是劝你辞职',
     hero: 'AI 助你换工作 — 不是劝你辞职',
-    heroSub: '润色简历 · 面试准备 · 职涯日志。和手机 App 一样的 AI,免安装。',
+    heroSub: '润色简历 · 面试准备 · 职涯日志。网页即用,免安装。',
     freeBetaPill: '测试期免费',
     multiLangPill: '🇹🇭 TH · 🇬🇧 EN · 🇲🇽 ES · 🇨🇳 ZH',
     cardResumeTitle: '润色简历',
@@ -306,8 +298,6 @@ const STRINGS: Record<Lang, Strings> = {
     cardJournalTitle: '职涯日志',
     cardJournalDesc: '5 分钟反思。心情 + 事件 → AI 看出规律。',
     ctaOpen: '打开 →',
-    installBannerTitle: '想要离线 + Push 通知?',
-    installBannerSub: 'Android App 有同样的 AI 加上结果就绪时的通知。',
     navResume: '简历',
     navInterview: '面试',
     navJournal: '日志',
