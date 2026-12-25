@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { AiClient } from '../lib/ai_client';
+  import { AiError, interviewPrep } from '../lib/ai_client';
   import { detectLang, t, type Lang } from '../lib/i18n';
   import {
     loadHistory,
@@ -8,12 +8,14 @@
     type HistoryEntry,
   } from '../lib/history';
   import { parseInterviewSet, type InterviewSet } from '../lib/render';
+  import { interviewText, MAX } from '../lib/results';
   import HistoryPanel from './HistoryPanel.svelte';
+  import Notice from './Notice.svelte';
 
   interface Input {
     role: string;
     industry: string;
-    salaryMin: number;
+    salaryMin: number | null;
     salaryMax: number | null;
   }
 
@@ -21,12 +23,13 @@
   let strings = t(lang);
   let role = '';
   let industry = '';
-  let salaryMin = 50000;
+  let salaryMin: number | null = 50000;
   let salaryMax: number | null = null;
   let loading = false;
   let raw = '';
   let parsed: InterviewSet | null = null;
-  let error = '';
+  let code = '';
+  let hint = '';
   let copied = false;
   let revealed: Record<number, boolean> = {};
   let history: HistoryEntry<Input>[] = [];
@@ -38,25 +41,26 @@
   });
 
   async function generate() {
-    error = '';
+    code = '';
+    hint = '';
     raw = '';
     parsed = null;
     revealed = {};
     if (!role.trim()) {
-      error = `${strings.errorPrefix}: role`;
+      hint = strings.needRole;
       return;
     }
     loading = true;
     try {
-      const res = await AiClient.fromIdentity().interviewPrep({
+      const res = await interviewPrep({
         role,
         industry,
         targetSalaryMinThb: salaryMin,
-        targetSalaryMaxThb: salaryMax ?? undefined,
+        targetSalaryMaxThb: salaryMax,
         lang,
       });
-      raw = res.output;
-      parsed = parseInterviewSet(raw);
+      parsed = res;
+      raw = JSON.stringify(res);
       saveHistoryEntry<Input>('interview', {
         label: `${role}${industry ? ` · ${industry}` : ''}`,
         output: raw,
@@ -64,7 +68,7 @@
       });
       history = loadHistory<Input>('interview');
     } catch (e) {
-      error = `${strings.errorPrefix}: ${e instanceof Error ? e.message : String(e)}`;
+      code = e instanceof AiError ? e.code : 'unavailable';
     } finally {
       loading = false;
     }
@@ -78,7 +82,8 @@
     raw = entry.output;
     parsed = parseInterviewSet(raw);
     revealed = {};
-    error = '';
+    code = '';
+    hint = '';
   }
 
   function refreshHistory() {
@@ -91,7 +96,7 @@
 
   async function copyAll() {
     if (!raw) return;
-    await navigator.clipboard.writeText(raw);
+    await navigator.clipboard.writeText(parsed ? interviewText(parsed) : raw);
     copied = true;
     setTimeout(() => (copied = false), 1500);
   }
@@ -111,6 +116,7 @@
       <input
         type="text"
         bind:value={role}
+        maxlength={MAX.role}
         class="input-glow w-full rounded-lg border border-ink-700 bg-ink-900/60 px-4 py-2.5 text-ink-100"
         placeholder="e.g. Senior Frontend Engineer"
       />
@@ -123,6 +129,7 @@
       <input
         type="text"
         bind:value={industry}
+        maxlength={MAX.role}
         class="input-glow w-full rounded-lg border border-ink-700 bg-ink-900/60 px-4 py-2.5 text-ink-100"
         placeholder="e.g. Tech startup TH"
       />
@@ -161,13 +168,10 @@
     >
       {loading ? strings.generating : strings.generate}
     </button>
+    <p class="text-xs text-ink-500 leading-relaxed">{strings.privacy}</p>
   </div>
 
-  {#if error}
-    <div class="mt-6 rounded-lg border border-red-900/50 bg-red-900/20 px-4 py-3 text-sm text-red-300">
-      {error}
-    </div>
-  {/if}
+  <Notice {code} text={hint} {strings} />
 
   {#if parsed}
     <div class="mt-6 space-y-3">

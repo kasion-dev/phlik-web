@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { AiClient } from '../lib/ai_client';
+  import { AiError, moodReflect } from '../lib/ai_client';
   import { detectLang, t, type Lang } from '../lib/i18n';
   import {
     loadHistory,
@@ -8,7 +8,9 @@
     type HistoryEntry,
   } from '../lib/history';
   import { renderMarkdown } from '../lib/render';
+  import { MAX, journalMarkdown } from '../lib/results';
   import HistoryPanel from './HistoryPanel.svelte';
+  import Notice from './Notice.svelte';
 
   type Mood = 'great' | 'ok' | 'meh' | 'down' | 'bad';
 
@@ -23,7 +25,8 @@
   let event = '';
   let loading = false;
   let result = '';
-  let error = '';
+  let code = '';
+  let hint = '';
   let copied = false;
   let history: HistoryEntry<Input>[] = [];
 
@@ -44,20 +47,21 @@
   ];
 
   async function reflect() {
-    error = '';
+    code = '';
+    hint = '';
     result = '';
     if (!event.trim()) {
-      error = `${strings.errorPrefix}: event`;
+      hint = strings.needEvent;
       return;
     }
     loading = true;
     try {
-      const res = await AiClient.fromIdentity().moodReflect({
+      const res = await moodReflect({
         emotion: mood,
         event,
         lang,
       });
-      result = res.output;
+      result = journalMarkdown(res, strings);
       const moodLabel = moods.find((m) => m.id === mood)?.emoji ?? mood;
       saveHistoryEntry<Input>('journal', {
         label: `${moodLabel} ${event.slice(0, 60)}${event.length > 60 ? '…' : ''}`,
@@ -66,7 +70,7 @@
       });
       history = loadHistory<Input>('journal');
     } catch (e) {
-      error = `${strings.errorPrefix}: ${e instanceof Error ? e.message : String(e)}`;
+      code = e instanceof AiError ? e.code : 'unavailable';
     } finally {
       loading = false;
     }
@@ -76,7 +80,8 @@
     mood = entry.input.mood;
     event = entry.input.event;
     result = entry.output;
-    error = '';
+    code = '';
+    hint = '';
   }
 
   function refreshHistory() {
@@ -124,6 +129,7 @@
       </span>
       <textarea
         bind:value={event}
+        maxlength={MAX.event}
         rows="5"
         class="input-glow w-full rounded-lg border border-ink-700 bg-ink-900/60 px-4 py-3 text-ink-100 leading-relaxed"
         placeholder={strings.journalEventHint}
@@ -138,13 +144,10 @@
     >
       {loading ? strings.reflecting : strings.reflect}
     </button>
+    <p class="text-xs text-ink-500 leading-relaxed">{strings.privacy}</p>
   </div>
 
-  {#if error}
-    <div class="mt-6 rounded-lg border border-red-900/50 bg-red-900/20 px-4 py-3 text-sm text-red-300">
-      {error}
-    </div>
-  {/if}
+  <Notice {code} text={hint} {strings} />
 
   {#if result}
     <div class="mt-6 rounded-xl border border-gold-500/30 bg-ink-900/60 p-5 backdrop-blur-sm">

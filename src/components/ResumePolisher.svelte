@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { AiClient } from '../lib/ai_client';
+  import { AiError, resumePolish } from '../lib/ai_client';
   import { detectLang, t, type Lang } from '../lib/i18n';
   import {
     loadHistory,
@@ -8,7 +8,9 @@
     type HistoryEntry,
   } from '../lib/history';
   import { renderMarkdown } from '../lib/render';
+  import { MAX, resumeMarkdown } from '../lib/results';
   import HistoryPanel from './HistoryPanel.svelte';
+  import Notice from './Notice.svelte';
 
   interface Input {
     currentRole: string;
@@ -25,7 +27,8 @@
   let tone: 'professional' | 'casual' = 'professional';
   let loading = false;
   let result = '';
-  let error = '';
+  let code = '';
+  let hint = '';
   let copied = false;
   let history: HistoryEntry<Input>[] = [];
 
@@ -38,26 +41,31 @@
   });
 
   async function polish() {
-    error = '';
+    code = '';
+    hint = '';
     result = '';
     const bullets = bulletsText
       .split('\n')
       .map((s) => s.trim())
       .filter((s) => s.length > 0);
     if (bullets.length === 0) {
-      error = strings.errorPrefix + ': bullets';
+      hint = strings.needBullets;
+      return;
+    }
+    if (bullets.length > MAX.bullets || bullets.some((b) => b.length > MAX.bullet)) {
+      hint = strings.errBullets;
       return;
     }
     loading = true;
     try {
-      const res = await AiClient.fromIdentity().resumePolish({
+      const res = await resumePolish({
         currentRole,
         targetRole,
         bullets,
         tone,
         lang,
       });
-      result = res.output;
+      result = resumeMarkdown(res, strings);
       saveHistoryEntry<Input>('resume', {
         label: `${currentRole || '?'} → ${targetRole || '?'}`,
         output: result,
@@ -65,7 +73,7 @@
       });
       history = loadHistory<Input>('resume');
     } catch (e) {
-      error = `${strings.errorPrefix}: ${e instanceof Error ? e.message : String(e)}`;
+      code = e instanceof AiError ? e.code : 'unavailable';
     } finally {
       loading = false;
     }
@@ -77,7 +85,8 @@
     bulletsText = entry.input.bulletsText;
     tone = entry.input.tone;
     result = entry.output;
-    error = '';
+    code = '';
+    hint = '';
   }
 
   function refreshHistory() {
@@ -107,6 +116,7 @@
         <input
           type="text"
           bind:value={currentRole}
+          maxlength={MAX.role}
           class="input-glow w-full rounded-lg border border-ink-700 bg-ink-900/60 px-4 py-2.5 text-ink-100"
           placeholder="e.g. Senior Frontend Engineer"
         />
@@ -118,6 +128,7 @@
         <input
           type="text"
           bind:value={targetRole}
+          maxlength={MAX.role}
           class="input-glow w-full rounded-lg border border-ink-700 bg-ink-900/60 px-4 py-2.5 text-ink-100"
           placeholder="e.g. Engineering Manager"
         />
@@ -170,13 +181,10 @@
     >
       {loading ? strings.polishing : strings.polish}
     </button>
+    <p class="text-xs text-ink-500 leading-relaxed">{strings.privacy}</p>
   </div>
 
-  {#if error}
-    <div class="mt-6 rounded-lg border border-red-900/50 bg-red-900/20 px-4 py-3 text-sm text-red-300">
-      {error}
-    </div>
-  {/if}
+  <Notice {code} text={hint} {strings} />
 
   {#if result}
     <div class="mt-6 rounded-xl border border-ion-500/30 bg-ink-900/60 p-5 backdrop-blur-sm">

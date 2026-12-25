@@ -66,7 +66,7 @@ export function renderMarkdown(src: string): string {
       .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-ink-100 font-semibold">$1</strong>')
       .replace(/\*([^*]+)\*/g, '<em>$1</em>')
       .replace(
-        /\[([^\]]+)\]\(([^)]+)\)/g,
+        /\[([^\]]+)\]\((https?:[^)\s]+)\)/g,
         '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-ion-400 hover:underline">$1</a>',
       );
 

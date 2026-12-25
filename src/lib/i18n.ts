@@ -26,7 +26,7 @@ export function setLang(l: Lang): void {
   if (typeof localStorage !== 'undefined') localStorage.setItem(KEY_LANG, l);
 }
 
-interface Strings {
+export interface Strings {
   appTitle: string;
   tagline: string;
   hero: string;
@@ -76,7 +76,6 @@ interface Strings {
   result: string;
   copy: string;
   copied: string;
-  errorPrefix: string;
   langLabel: string;
   betaPill: string;
   freeBeta: string;
@@ -89,6 +88,23 @@ interface Strings {
   sampleAnswerLabel: string;
   showSample: string;
   hideSample: string;
+  resumeChanges: string;
+  resumeMissing: string;
+  resumeAts: string;
+  journalPattern: string;
+  journalAffirmations: string;
+  journalQuestions: string;
+  journalSupport: string;
+  errLimitAddress: string;
+  errLimitDay: string;
+  errOffTopic: string;
+  errInput: string;
+  errBullets: string;
+  errUnavailable: string;
+  needBullets: string;
+  needRole: string;
+  needEvent: string;
+  privacy: string;
 }
 
 const STRINGS: Record<Lang, Strings> = {
@@ -102,7 +118,7 @@ const STRINGS: Record<Lang, Strings> = {
     cardResumeTitle: 'ขัดเรซูเม่',
     cardResumeDesc: 'วาง bullet → AI เขียนใหม่ พร้อมคะแนน ATS + ปรับโทน',
     cardInterviewTitle: 'ฝึกสัมภาษณ์',
-    cardInterviewDesc: 'ตำแหน่ง + อุตสาหกรรม → 20 คำถามพร้อมตัวอย่างคำตอบ',
+    cardInterviewDesc: 'ตำแหน่ง + อุตสาหกรรม → 8 คำถามพร้อมตัวอย่างคำตอบ',
     cardJournalTitle: 'บันทึกอาชีพ',
     cardJournalDesc: 'จดบันทึก 5 นาที — อารมณ์ + เหตุการณ์ → AI สะท้อนภาพรวม',
     ctaOpen: 'เปิด →',
@@ -142,7 +158,6 @@ const STRINGS: Record<Lang, Strings> = {
     result: 'ผลลัพธ์',
     copy: 'คัดลอก',
     copied: 'คัดลอกแล้ว',
-    errorPrefix: 'เกิดข้อผิดพลาด',
     langLabel: 'ภาษา',
     betaPill: 'beta',
     freeBeta: 'ฟรีช่วงเบต้า · ไม่ต้องสมัครสมาชิก',
@@ -155,6 +170,23 @@ const STRINGS: Record<Lang, Strings> = {
     sampleAnswerLabel: 'ตัวอย่างคำตอบ',
     showSample: 'ดูคำตอบ',
     hideSample: 'ซ่อนคำตอบ',
+    resumeChanges: 'สิ่งที่ปรับ',
+    resumeMissing: 'ข้อมูลที่ควรเติม',
+    resumeAts: 'คะแนน ATS (AI ประเมินคร่าวๆ)',
+    journalPattern: 'รูปแบบความคิดที่เห็น',
+    journalAffirmations: 'มองอีกมุม',
+    journalQuestions: 'ลองถามตัวเอง',
+    journalSupport: 'ถ้าตอนนี้คุณหรือใครไม่ปลอดภัย โปรดคุยกับคนที่ไว้ใจ หรือโทรเบอร์ฉุกเฉินในพื้นที่ของคุณทันที',
+    errLimitAddress: 'วันนี้คุณใช้สิทธิ์ฟรีครบแล้ว พรุ่งนี้กลับมาใช้ได้อีก',
+    errLimitDay: 'วันนี้มีคนใช้เต็มโควตาฟรีของทั้งเว็บแล้ว พรุ่งนี้กลับมาลองใหม่ได้เลย',
+    errOffTopic: 'เครื่องมือนี้ช่วยได้เฉพาะเรื่องงานและอาชีพ ลองปรับข้อความแล้วส่งอีกครั้ง',
+    errInput: 'ข้อความยาวเกินหรือยังกรอกไม่ครบ ลองแก้แล้วส่งอีกครั้ง',
+    errBullets: 'ใส่ได้ไม่เกิน 10 บรรทัด บรรทัดละไม่เกิน 300 ตัวอักษร',
+    errUnavailable: 'ตอนนี้ AI ยังตอบไม่ได้ รอสักครู่แล้วลองใหม่',
+    needBullets: 'ใส่ bullet อย่างน้อย 1 บรรทัดก่อน',
+    needRole: 'ใส่ตำแหน่งก่อน',
+    needEvent: 'เล่าก่อนว่าเกิดอะไรขึ้น',
+    privacy: 'ข้อความจะถูกส่งให้ AI ของ DeepSeek เพื่อสร้างคำตอบ เราไม่เก็บข้อความไว้ ประวัติอยู่ในเบราว์เซอร์ของคุณเท่านั้น อย่าใส่ข้อมูลลับ',
   },
   en: {
     appTitle: 'Phlik Career',
@@ -166,7 +198,7 @@ const STRINGS: Record<Lang, Strings> = {
     cardResumeTitle: 'Polish resume',
     cardResumeDesc: 'Drop bullets → AI rewrites with ATS scoring + tone control.',
     cardInterviewTitle: 'Interview prep',
-    cardInterviewDesc: 'Role + industry → 20 likely questions with sample answers.',
+    cardInterviewDesc: 'Role + industry → 8 likely questions with sample answers.',
     cardJournalTitle: 'Career journal',
     cardJournalDesc: '5-minute reflection. Mood + event → AI sees the pattern.',
     ctaOpen: 'open →',
@@ -206,7 +238,6 @@ const STRINGS: Record<Lang, Strings> = {
     result: 'Result',
     copy: 'Copy',
     copied: 'Copied',
-    errorPrefix: 'Something went wrong',
     langLabel: 'Language',
     betaPill: 'beta',
     freeBeta: 'Free during beta · no signup required',
@@ -219,6 +250,23 @@ const STRINGS: Record<Lang, Strings> = {
     sampleAnswerLabel: 'Sample answer',
     showSample: 'Show answer',
     hideSample: 'Hide answer',
+    resumeChanges: 'What changed',
+    resumeMissing: 'Worth adding',
+    resumeAts: 'ATS score (rough AI estimate)',
+    journalPattern: 'Pattern',
+    journalAffirmations: 'Another way to see it',
+    journalQuestions: 'Ask yourself',
+    journalSupport: 'If you or somebody else is not safe right now, please talk to a person you trust or call your local emergency number.',
+    errLimitAddress: 'You have used your free tries for today. Come back tomorrow for more.',
+    errLimitDay: 'Today’s free tries for the whole site are used up. Please come back tomorrow.',
+    errOffTopic: 'This tool only helps with jobs and careers. Change the text and try again.',
+    errInput: 'Something is missing or too long. Change it and try again.',
+    errBullets: 'Use up to 10 bullets with up to 300 characters each.',
+    errUnavailable: 'The AI cannot answer right now. Please try again in a moment.',
+    needBullets: 'Add at least one bullet first',
+    needRole: 'Add a role first',
+    needEvent: 'Tell what happened first',
+    privacy: 'Your text is sent to the AI of DeepSeek to create the answer. We do not store it; the history stays in your browser. Leave out anything confidential.',
   },
   es: {
     appTitle: 'Phlik Career',
@@ -230,7 +278,7 @@ const STRINGS: Record<Lang, Strings> = {
     cardResumeTitle: 'Pulir CV',
     cardResumeDesc: 'Pega bullets → IA reescribe con puntaje ATS + control de tono.',
     cardInterviewTitle: 'Prep entrevista',
-    cardInterviewDesc: 'Rol + industria → 20 preguntas probables con respuestas modelo.',
+    cardInterviewDesc: 'Rol + industria → 8 preguntas probables con respuestas modelo.',
     cardJournalTitle: 'Diario de carrera',
     cardJournalDesc: 'Reflexión de 5 min. Ánimo + evento → IA ve el patrón.',
     ctaOpen: 'abrir →',
@@ -270,7 +318,6 @@ const STRINGS: Record<Lang, Strings> = {
     result: 'Resultado',
     copy: 'Copiar',
     copied: 'Copiado',
-    errorPrefix: 'Algo salió mal',
     langLabel: 'Idioma',
     betaPill: 'beta',
     freeBeta: 'Gratis en beta · sin registro',
@@ -283,6 +330,23 @@ const STRINGS: Record<Lang, Strings> = {
     sampleAnswerLabel: 'Respuesta modelo',
     showSample: 'Ver respuesta',
     hideSample: 'Ocultar respuesta',
+    resumeChanges: 'Qué cambió',
+    resumeMissing: 'Conviene agregar',
+    resumeAts: 'Puntaje ATS (estimación aproximada de la IA)',
+    journalPattern: 'Patrón',
+    journalAffirmations: 'Otra forma de verlo',
+    journalQuestions: 'Pregúntate',
+    journalSupport: 'Si tú o alguien más está en peligro ahora, habla con una persona de confianza o llama al número de emergencias de tu zona.',
+    errLimitAddress: 'Ya usaste tus intentos gratis de hoy. Vuelve mañana.',
+    errLimitDay: 'Se agotaron los intentos gratis de hoy para todo el sitio. Vuelve mañana.',
+    errOffTopic: 'Esta herramienta solo ayuda con temas de trabajo y carrera. Cambia el texto e inténtalo de nuevo.',
+    errInput: 'Falta algo o es demasiado largo. Corrígelo e inténtalo de nuevo.',
+    errBullets: 'Usa hasta 10 bullets de hasta 300 caracteres cada uno.',
+    errUnavailable: 'La IA no puede responder ahora. Inténtalo de nuevo en un momento.',
+    needBullets: 'Agrega al menos un bullet',
+    needRole: 'Agrega un rol',
+    needEvent: 'Cuenta primero qué pasó',
+    privacy: 'Tu texto se envía a la IA de DeepSeek para crear la respuesta. No lo guardamos; el historial queda en tu navegador. No incluyas datos confidenciales.',
   },
   zh: {
     appTitle: '翻转职涯',
@@ -294,7 +358,7 @@ const STRINGS: Record<Lang, Strings> = {
     cardResumeTitle: '润色简历',
     cardResumeDesc: '粘贴要点 → AI 重写,带 ATS 评分 + 语气调整。',
     cardInterviewTitle: '面试准备',
-    cardInterviewDesc: '职位 + 行业 → 20 个可能的问题加范例答案。',
+    cardInterviewDesc: '职位 + 行业 → 8 个可能的问题加范例答案。',
     cardJournalTitle: '职涯日志',
     cardJournalDesc: '5 分钟反思。心情 + 事件 → AI 看出规律。',
     ctaOpen: '打开 →',
@@ -334,7 +398,6 @@ const STRINGS: Record<Lang, Strings> = {
     result: '结果',
     copy: '复制',
     copied: '已复制',
-    errorPrefix: '出错了',
     langLabel: '语言',
     betaPill: '测试',
     freeBeta: '测试期免费 · 无需注册',
@@ -347,6 +410,23 @@ const STRINGS: Record<Lang, Strings> = {
     sampleAnswerLabel: '范例答案',
     showSample: '显示答案',
     hideSample: '隐藏答案',
+    resumeChanges: '修改说明',
+    resumeMissing: '建议补充',
+    resumeAts: 'ATS 评分(AI 粗略估计)',
+    journalPattern: '思维模式',
+    journalAffirmations: '换个角度看',
+    journalQuestions: '问问自己',
+    journalSupport: '如果你或他人现在有危险,请马上联系信任的人,或拨打当地的紧急电话。',
+    errLimitAddress: '你今天的免费次数已用完,明天再来吧。',
+    errLimitDay: '今天全站的免费次数已用完,请明天再来。',
+    errOffTopic: '这个工具只帮助处理工作和职业相关的内容,请修改后再试。',
+    errInput: '内容缺失或过长,请修改后再试。',
+    errBullets: '最多 10 条要点,每条最多 300 个字符。',
+    errUnavailable: 'AI 暂时无法回答,请稍后再试。',
+    needBullets: '请先填写至少一条要点',
+    needRole: '请先填写职位',
+    needEvent: '请先写下发生了什么',
+    privacy: '你的文字会发送给 DeepSeek 的 AI 来生成回答。我们不保存这些内容,历史记录只存在你的浏览器里。请勿填写机密信息。',
   },
 };
 
